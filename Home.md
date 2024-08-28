@@ -14,11 +14,3 @@ Our goal is to create an environment that fosters connections between entreprene
 * [ER Diagram](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram)
 ### Development Plan
 * [Project Board](https://github.com/users/Qosanglesz/projects/2)
-
-## B2D Venture DocumentatB2D Ventures (ใส่ข้อมูลเว็ป)ion
-### Proposal and Related Documents
-### Design and Architecture
-* [Use case Diagram](https://github.com/Qosanglesz/B2D/wiki/Use-Case-Diagram)
-* [ER Diagram](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram)
-### Development Plan
-* [Project Board](https://github.com/users/Qosanglesz/projects/2)
