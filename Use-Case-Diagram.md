@@ -23,11 +23,7 @@
 
 ## Casual Use Case 
 
-### Preconditions:
-
-1. The investor must be logged in to the platform.
-2. The investor must have browsed and selected a startup they wish to invest in.
-### Main Success Scenario:
+### Main Success Scenario
 
 1. The investor selects a startup blog they are interested in from the list of available startups.
 2. The system displays detailed information about the selected startup, including the current funding status.
@@ -37,3 +33,57 @@
 6. The system processes the transaction, deducting the investment amount from the investor's account.
 7. The system updates the startup's funding progress to reflect the new investment.
 8. The investor receives a confirmation message and can track their investment in the "Track Investments" section.
+
+## Fully Dressed Use Case
+
+### Stakeholders and Interests
+* **Investor:** Wants to invest in promising startups and track their investment.
+* **Entrepreneur:** Wants to secure funding for their startup.
+* **Admin:** Ensures the investment process is secure and that startups meet the platform's criteria.
+
+### Preconditions
+
+* The investor is logged into their account.
+* The investor has sufficient funds in their account.
+* The investor has selected a startup blog to invest in.
+
+### Postconditions
+
+* The investment amount is deducted from the investor's account.
+* The startup's funding progress is updated.
+* The investment is recorded in the investor's investment history.
+
+### Main Scenario
+
+1. The investor logs into the platform.
+2. The investor navigates to the "Browse Startup Blogs" section.
+3. The investor selects a startup blog they are interested in.
+4. The system displays detailed information about the selected startup.
+5. The investor clicks on the "Invest" button.
+6. The system prompts the investor to enter the investment amount.
+7. The investor enters the amount and confirms the investment.
+8. The system processes the investment transaction, deducting the specified amount from the investor’s account.
+9. The system updates the startup's funding progress.
+10. The system records the investment in the investor's investment history.
+11. The system sends a confirmation notification to the investor.
+
+### Extensions
+
+* **Insufficient Funds:**
+  * If the investor’s account does not have sufficient funds, the system displays an error message.
+  * The transaction is canceled, and the investor is prompted to add funds to their account.
+* **Startup Fully Funded:**
+  * If the startup has already reached its funding goal, the system displays a notification that no further investments can be made.
+  * The investor is redirected to the "Browse Startup Blogs" section to select another startup.
+
+### Special Requirements
+
+* The system must ensure that investment transactions are secure.
+* The platform should provide real-time updates on funding progress.
+
+### Frequency of Occurrence
+* Regularly, depending on investor interest.
+
+### Open Issues
+* Consideration of investment refund policies in case of startup failure.
+* Implementation of automated notifications for critical investment milestones.
