@@ -1,9 +1,8 @@
 # ER Diagram Design (28/8/2567)
-![image](https://github.com/user-attachments/assets/f2bd28cd-16b1-45b5-a837-b8d3d47758f0)
-
-# Database Schema Documentation
 
 This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of six main entities: CompanyUser, FundraisingBlog, Admin, InvestorUser, Investment, and ApprovalHistory.
+
+![image](https://github.com/user-attachments/assets/f2bd28cd-16b1-45b5-a837-b8d3d47758f0)
 
 ## Entities and Their Attributes
 
