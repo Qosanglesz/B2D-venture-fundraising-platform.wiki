@@ -13,5 +13,6 @@ Our goal is to create an environment that fosters connections between entreprene
 * [Use case Diagram](https://github.com/Qosanglesz/B2D/wiki/Use-Case-Diagram)
 * [Product Development](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram)
   * [ER Diagram](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram#er-diagram-design-2882567)
+  * [Sitemap](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram#sitemap-design-2882567)
 ### Development Plan
 * [Project Board](https://github.com/users/Qosanglesz/projects/2)
