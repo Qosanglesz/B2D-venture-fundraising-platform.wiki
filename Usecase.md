@@ -228,7 +228,7 @@ Postconditions:
 * The Admin has access to detailed financial information for each fundraising campaign.
 
 Alternate Flows:
-No Investments Recorded: If no investments have been made in the campaign, the system indicates that the statement is empty.
+* No Investments Recorded: If no investments have been made in the campaign, the system indicates that the statement is empty.
 
 ***
 ## Use Case 11: Contact Admin (Company)
