@@ -1,3 +1,23 @@
+# Casual Use cases
+Investor:
+- Register/Login: Register an account or log into the system.
+- View & Search Fundraising campaign: Browse or search for available fundraising opportunities.
+- View Company Details: Read details about specific companies.
+- Invest in Companies: Select and invest in a company.
+- Track Investments: Track the history of investments.
+- View Portfolio: View overall investment portfolio.
+
+Admin:
+- Access Admin Control Panel: Access the control panel to manage fundraising and users.
+- Manage Fundraising campaign: Create, update, delete, and view fundraising campaigns.
+- Manage Users: Oversee and manage user accounts.
+- View Fundraising Statements: View detailed statements for each fundraising campaign, including user investments, timestamps, and amounts.
+
+Company:
+- Contact Admin: Contact the Admin to provide information and initiate a fundraising campaign.
+
+***
+
 # Full-dress Use cases
 ## Use Case 1: Register/Login (Investor)
 Primary Actor: Investor
