@@ -1,3 +1,6 @@
+# Use case diagram
+![usecase_diagram](https://github.com/user-attachments/assets/6d355aa5-888f-4359-bc9e-10fefb2afdc6)
+
 # Breif Use cases
 Investor:
 - Register/Login: Register an account or log into the system.
