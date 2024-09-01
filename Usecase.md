@@ -1,4 +1,4 @@
-# Casual Use cases
+# Breif Use cases
 Investor:
 - Register/Login: Register an account or log into the system.
 - View & Search Fundraising campaign: Browse or search for available fundraising opportunities.
