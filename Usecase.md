@@ -9,7 +9,7 @@ Investor:
 
 Admin:
 - Access Admin Control Panel: Access the control panel to manage fundraising and users.
-- Manage Fundraising campaign: Create, update, delete, and view fundraising campaigns.
+- Manage Fundraising Campaign: Create, update, delete, and view fundraising campaigns.
 - Manage Users: Oversee and manage user accounts.
 - View Fundraising Statements: View detailed statements for each fundraising campaign, including user investments, timestamps, and amounts.
 
