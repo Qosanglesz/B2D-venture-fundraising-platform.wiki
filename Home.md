@@ -10,7 +10,7 @@ Our goal is to create an environment that fosters connections between entreprene
 ## B2D Venture Documentation
 ### Proposal and Related Documents
 ### Design and Architecture
-* [Use case Diagram](https://github.com/Qosanglesz/B2D/wiki/Use-Case-Diagram)
+* [Use case Diagram](https://github.com/Qosanglesz/B2D/wiki/Use-Case)
 * [ER Diagram](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram#er-diagram-design-2882567)
 * [Sitemap](https://github.com/Qosanglesz/B2D/wiki/Sitemap)
 * [Conceptual Diagram](https://github.com/Qosanglesz/B2D/wiki/Conceptual-Diagram)
