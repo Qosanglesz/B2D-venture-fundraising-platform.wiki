@@ -2,7 +2,7 @@
 
 This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of six main entities: Company, Campaign, Admin, User and Investment Statement.
 
-![image](https://github.com/user-attachments/assets/635ca8f3-6ad2-4b82-94b1-7637243af7b9)
+![image](https://github.com/user-attachments/assets/86b4cc21-5a41-48b0-9c7b-2454dd8b0f69)
 
 
 ## Relationships
