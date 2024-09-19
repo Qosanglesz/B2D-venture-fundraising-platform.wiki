@@ -4,6 +4,13 @@ This document explains the Entity-Relationship (ER) diagram of our database sche
 
 ![image](https://github.com/user-attachments/assets/76b2606d-1902-42dc-99e3-f4bfaf1bdfe7)
 
+## Relationships
+
+1. A **Company** can create a **Campaign** (One-to-One). 
+2. A **User** can create multiple **Investment Statement** (One-to-Many).
+3. A **Campaign** can receive multiple **Investment Statement** (One-to-Many).
+4. Multiple **User** can invest in multiple **Campaign** (Many-to-Many).
+
 ## Entities and Their Attributes
 
 ### Company
@@ -60,10 +67,3 @@ This document explains the Entity-Relationship (ER) diagram of our database sche
 * campaignId (FK, int): Foreign key linking to the Campaign table.
 * amountRaised (int): The amount invested by the user in this campaign.
 * date (DateTime): The date of the investment.
-
-## Relationships
-
-1. A **Company** can create a **Campaign** (One-to-One). 
-2. A **User** can create multiple **Investment Statement** (One-to-Many).
-3. A **Campaign** can receive multiple **Investment Statement** (One-to-Many).
-4. Multiple **User** can invest in multiple **Campaign** (Many-to-Many).
