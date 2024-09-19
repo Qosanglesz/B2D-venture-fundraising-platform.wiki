@@ -48,7 +48,7 @@ This document explains the Entity-Relationship (ER) diagram of our database sche
 * Investment (List[Campaign]): A list of campaigns the user has invested in.
 * username (string): The user's chosen username.
 
-### Campaign Table:
+### Campaign
 
 * campaignId (PK, int): Unique identifier for each campaign.
 * companyId (FK, int): Foreign key linking to the Company table.
