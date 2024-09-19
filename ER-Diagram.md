@@ -1,78 +1,69 @@
-# ER Diagram Design (28/8/2567)
+# ER Diagram Design (19/9/2567)
 
-This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of six main entities: CompanyUser, FundraisingBlog, Admin, InvestorUser, Investment, and ApprovalHistory.
+This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of six main entities: Company, Campaign, Admin, User and Investment State.
 
-![image](https://github.com/user-attachments/assets/f2bd28cd-16b1-45b5-a837-b8d3d47758f0)
+![image](https://github.com/user-attachments/assets/76b2606d-1902-42dc-99e3-f4bfaf1bdfe7)
 
 ## Entities and Their Attributes
 
-### CompanyUser
-- **companyId** (PK): Unique identifier for each company user
-- **companyUserName**: Username for the company user
-- **password**: Encrypted password for authentication
-- **CompanyName**: Name of the company
-- **email**: Contact email for the company user
-- **Location**: Physical location of the company
-- **bankAccountNumber**: Company's bank account for receiving funds
+### Company
 
-### FundraisingBlog
-- **fundraisingBlogId** (PK): Unique identifier for each fundraising blog post
-- **companyId** (FK): References the CompanyUser who created the blog
-- **blogContent**: The main content of the fundraising blog post
-- **fundingGoal**: Target amount to be raised
-- **currentFunding**: Current amount raised
-- **startDate**: Date when the fundraising campaign started
-- **endDate**: Deadline for the fundraising campaign
+* InvesterId (PK, int): Unique identifier for each company.
+* companyName (string): The name of the company.
+* founderName (string): The name of the company's founder.
+* website (string): The company's website URL.
+* email (string): The company's contact email address.
+* linkInProfile (string): The company's LinkedIn profile URL.
+* phoneNumber (string): The company's contact phone number.
+* companyLocation (string): The location of the company.
+* companyVision (string): A description of the company's vision or mission.
+* incorporationDate (DateTime): The date when the company was incorporated.
+* endInDate (DateTime): Possibly the end date of incorporation or fiscal year.
+* companyStage (string): The current stage of the company (e.g., startup, growth).
+* industry (string): The industry the company operates in.
+* sector (string): The specific sector within the industry.
+* teamSize (number): The number of employees in the company.
+* headquarters (string): The location of the company's headquarters.
+* productAvailability (boolean): Indicates if the company's product is available.
 
 ### Admin
-- **adminId** (PK): Unique identifier for each admin user
-- **adminName**: Name of the admin user
-- **password**: Encrypted password for authentication
 
-### InvestorUser
-- **investorId** (PK): Unique identifier for each investor
-- **InvestorUserName**: Username for the investor
-- **password**: Encrypted password for authentication
-- **firstName**: Investor's first name
-- **lastName**: Investor's last name
-- **email**: Contact email for the investor
+* adminId (PK, int): Unique identifier for each admin.
+* adminName (string): The name of the admin.
+* password (string): The admin's password (should be encrypted in practice).
 
-### Investment
-- **investmentId** (PK): Unique identifier for each investment
-- **investorId** (FK): References the InvestorUser who made the investment
-- **fundraisingBlogId** (FK): References the FundraisingBlog the investment is made towards
-- **amount**: The amount invested
-- **date**: Date of the investment
+### User
 
-### ApprovalHistory
-- **approvalId** (PK): Unique identifier for each approval record
-- **adminId** (FK): References the Admin who made the approval decision
-- **fundraisingBlogId** (FK): References the FundraisingBlog being approved
-- **isApprove**: Boolean indicating whether the blog was approved or not
-- **Date**: Date of the approval decision
+* userId (PK, int): Unique identifier for each user.
+* email (string): The user's email address.
+* password (string): The user's password (should be encrypted in practice).
+* Investment (List[Campaign]): A list of campaigns the user has invested in.
+* username (string): The user's chosen username.
+
+### Campaign Table:
+
+* campaignId (PK, int): Unique identifier for each campaign.
+* companyId (FK, int): Foreign key linking to the Company table.
+* fundRaised (int): The amount of funds raised in the campaign.
+* description (string): A description of the campaign.
+* logo (Picture): The campaign's logo image.
+* photo (Picture): A photo associated with the campaign.
+* startDate (DateTime): The start date of the campaign.
+* endDate (DateTime): The end date of the campaign.
+* targetAmount (int): The fundraising goal for the campaign.
+* investors (int): The number of investors in the campaign.
+
+### Investment Statement
+
+* investmentId (PK, int): Unique identifier for each investment.
+* userId (FK, int): Foreign key linking to the User table.
+* campaignId (FK, int): Foreign key linking to the Campaign table.
+* amountRaised (int): The amount invested by the user in this campaign.
+* date (DateTime): The date of the investment.
 
 ## Relationships
 
-1. A CompanyUser can create multiple FundraisingBlogs (One-to-Many)
-2. An InvestorUser can make multiple Investments (One-to-Many)
-3. A FundraisingBlog can receive multiple Investments (One-to-Many)
-4. An Admin can make multiple approval decisions in ApprovalHistory (One-to-Many)
-5. A FundraisingBlog can have multiple approval records in ApprovalHistory (One-to-Many)
-
-## Key Features
-
-- The system allows company users to create fundraising blog posts with specific goals and durations.
-- Investors can make multiple investments across different fundraising campaigns.
-- Admins have the ability to approve or reject fundraising blog posts, with a history of these decisions maintained.
-- The schema tracks the progress of fundraising efforts, including the current amount raised versus the goal.
-
-## Security Considerations
-
-- Passwords are stored for CompanyUsers, InvestorUsers, and Admins. Ensure these are properly encrypted in the actual database implementation.
-- The Admin role has significant power in approving fundraising blogs, so proper access controls should be implemented.
-
-## Potential Improvements
-
-1. Consider adding a status field to FundraisingBlog to easily track if a campaign is active, completed, or cancelled.
-2. You might want to add a separate table for tracking individual donations/investments to provide more detailed financial reporting.
-3. Consider adding more user profile information for both CompanyUsers and InvestorUsers to enhance user experience and provide more context for fundraising activities.
+1. A **Company** can create a **Campaign** (One-to-One). 
+2. A **User** can create multiple **Investment Statement** (One-to-Many).
+3. A **Campaign** can receive multiple **Investment Statement** (One-to-Many).
+4. Multiple **User** can invest in multiple **Campaign** (Many-to-Many).
