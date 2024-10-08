@@ -16,6 +16,7 @@ Admin:
 - Manage Fundraising Campaign: Create, update, delete, and view fundraising campaigns.
 - Manage Users: Oversee and manage user accounts.
 - View Fundraising Statements: View detailed statements for each fundraising campaign, including user investments, timestamps, and amounts.
+- View Statement Campaign: View statement campaign performance metrics to evaluate effectiveness
 
 Company:
 - Contact Admin: Contact the Admin to provide information and initiate a fundraising campaign.
