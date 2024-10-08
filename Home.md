@@ -14,6 +14,7 @@ Our goal is to create an environment that fosters connections between entreprene
 * [ER Diagram](https://github.com/Qosanglesz/B2D/wiki/ER-Diagram#er-diagram-design-2882567)
 * [Sitemap](https://github.com/Qosanglesz/B2D/wiki/Sitemap)
 * [Conceptual Diagram](https://github.com/Qosanglesz/B2D/wiki/Conceptual-Diagram)
+* [Sequence Diagram](https://github.com/Qosanglesz/B2D/wiki/Sequence-Diagram)
 ### Development Plan
 * [Project Board](https://github.com/users/Qosanglesz/projects/2)
 
