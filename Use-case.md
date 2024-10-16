@@ -1,6 +1,7 @@
 # Use case diagram
 
-![image](https://github.com/user-attachments/assets/8d484990-0650-4474-9b5d-0118dd7e410c)
+![image](https://github.com/user-attachments/assets/9caffbea-cdc0-462d-8a90-05f678de6e87)
+
 
 # Breif Use cases
 Investor:
