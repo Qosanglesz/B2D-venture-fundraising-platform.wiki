@@ -1,70 +1,84 @@
-# ER Diagram Design (19/9/2567)
+# ER Diagram Design (17/10/2567)
 
-This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of six main entities: Company, Campaign, Admin, User and Investment Statement.
+This document explains the Entity-Relationship (ER) diagram of our database schema. The schema consists of three main entities: FundraisingCampaign, User, and Statement.
 
-![image](https://github.com/user-attachments/assets/86b4cc21-5a41-48b0-9c7b-2454dd8b0f69)
-
+![image](https://github.com/user-attachments/assets/eeb3d339-b567-4982-8710-40f986b872f7)
 
 ## Relationships
 
-1. A **Company** can create a **Campaign** (One-to-One). 
-2. A **User** can create multiple **Investment Statement** (One-to-Many).
-3. A **Campaign** can receive multiple **Investment Statement** (One-to-Many).
-4. Multiple **User** can invest in multiple **Campaign** (Many-to-Many).
+- **User** can create multiple **Statements** (One-to-Many).
+- **FundraisingCampaign** can have multiple **Statements** (One-to-Many).
+- **User** can participate in multiple **FundraisingCampaign**, and **FundraisingCampaign** can have multiple **User** participating (Many-to-Many). 
 
 ## Entities and Their Attributes
 
-### Company
+### FundraisingCampaign
 
-* InvesterId (PK, int): Unique identifier for each company.
-* companyName (string): The name of the company.
-* founderName (string): The name of the company's founder.
-* website (string): The company's website URL.
-* email (string): The company's contact email address.
-* linkInProfile (string): The company's LinkedIn profile URL.
-* phoneNumber (string): The company's contact phone number.
-* companyLocation (string): The location of the company.
-* companyVision (string): A description of the company's vision or mission.
-* incorporationDate (DateTime): The date when the company was incorporated.
-* endInDate (DateTime): Possibly the end date of incorporation or fiscal year.
-* companyStage (string): The current stage of the company (e.g., startup, growth).
-* industry (string): The industry the company operates in.
-* sector (string): The specific sector within the industry.
-* teamSize (number): The number of employees in the company.
-* headquarters (string): The location of the company's headquarters.
-* productAvailability (boolean): Indicates if the company's product is available.
-
-### Admin
-
-* adminId (PK, int): Unique identifier for each admin.
-* adminName (string): The name of the admin.
-* password (string): The admin's password (should be encrypted in practice).
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| campaignId | String (PK) | Unique identifier for each campaign |
+| campaignName | String | The name of the campaign |
+| status | Boolean | The current status of the campaign |
+| picturesFiles | UploadThingPictureFile[] | An array of picture files associated with the campaign |
+| companyName | String | The name of the company running the campaign |
+| website | String | The company's website URL |
+| email | String | The company's contact email address |
+| linkedInProfile | String | The company's LinkedIn profile URL |
+| companyStage | String | The current stage of the company (e.g., startup, growth) |
+| industry | String | The industry the company operates in |
+| sector | String | The specific sector within the industry |
+| amountRaised | Integer | The amount of funds raised in the campaign |
+| targetAmount | Integer | The fundraising goal for the campaign |
+| teamSize | Integer | The number of employees in the company |
+| headquartersLocation | String | The location of the company's headquarters |
+| productAvailable | Boolean | Indicates if the company's product is available |
+| location | String | The location of the company |
+| incorparationDate | String | The date when the company was incorporated |
+| investors | String[] | An array of investor information |
+| companyNumber | String | The company's registration number |
+| companyVision | String | A description of the company's vision or mission |
+| endInDate | String | The end date of the campaign |
 
 ### User
 
-* userId (PK, int): Unique identifier for each user.
-* email (string): The user's email address.
-* password (string): The user's password (should be encrypted in practice).
-* Investment (List[Campaign]): A list of campaigns the user has invested in.
-* username (string): The user's chosen username.
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| userId | String (PK) | Unique identifier for each user |
+| username | String | The user's chosen username |
+| email | String | The user's email address |
+| emailVerified | Boolean | Indicates if the user's email has been verified |
+| familyName | String | The user's family name |
+| givenName | String | The user's given name |
+| nickname | String | The user's nickname |
+| pictureUrl | String | URL to the user's profile picture |
+| createdAt | DateTime | The date and time when the user account was created |
+| updatedAt | DateTime | The date and time when the user account was last updated |
+| lastLogin | DateTime | The date and time of the user's last login |
+| lastIP | String | The IP address of the user's last login |
+| loginsCount | Integer | The number of times the user has logged in |
 
-### Campaign
+### Statement
 
-* campaignId (PK, int): Unique identifier for each campaign.
-* companyId (FK, int): Foreign key linking to the Company table.
-* fundRaised (int): The amount of funds raised in the campaign.
-* description (string): A description of the campaign.
-* logo (Picture): The campaign's logo image.
-* photo (Picture): A photo associated with the campaign.
-* startDate (DateTime): The start date of the campaign.
-* endDate (DateTime): The end date of the campaign.
-* targetAmount (int): The fundraising goal for the campaign.
-* investors (int): The number of investors in the campaign.
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| statementId | String (PK) | Unique identifier for each statement |
+| userId | String (FK) | Foreign key linking to the User table |
+| campaignId | String (FK) | Foreign key linking to the FundraisingCampaign table |
+| campaignName | String | The name of the campaign associated with this statement |
+| amount | Integer | The amount invested or pledged in this statement |
+| sessionId | String | A session identifier for this statement |
+| date | DateTime | The date and time when the statement was created |
+| successAt | DateTime | The date and time when the statement was successfully processed |
+| status | Boolean | The current status of the statement |
 
-### Investment Statement
+## Notes
 
-* investmentId (PK, int): Unique identifier for each investment.
-* userId (FK, int): Foreign key linking to the User table.
-* campaignId (FK, int): Foreign key linking to the Campaign table.
-* amountRaised (int): The amount invested by the user in this campaign.
-* date (DateTime): The date of the investment.
+1. The FundraisingCampaign entity combines attributes that might typically be split between a Company and a Campaign entity. This design choice may offer simplicity but could lead to data redundancy if a company runs multiple campaigns.
+
+2. The User entity includes detailed information about user activity and authentication, which is useful for tracking user engagement and security purposes.
+
+3. The Statement entity serves as a junction between Users and FundraisingCampaigns, representing individual investments or pledges. This allows for a many-to-many relationship between users and campaigns.
+
+4. Some data types (like UploadThingPictureFile[]) suggest that this schema might be designed for a specific application or framework.
+
+5. The use of String types for some fields that might typically be dates (like incorparationDate and endInDate in FundraisingCampaign) could indicate flexibility in date formats or the need for string manipulation before storage or retrieval.
