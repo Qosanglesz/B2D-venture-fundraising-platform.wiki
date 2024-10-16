@@ -8,15 +8,15 @@ Investor:
 - View & Search Fundraising campaign: Browse or search for available fundraising opportunities.
 - View Company Details: Read details about specific companies.
 - Invest in Companies: Select and invest in a company.
-- Track Investments: Track the history of investments.
+- Track Investments: Track the history of investments(Statements).
 - View Portfolio: View overall investment portfolio.
 
 Admin:
 - Access Admin Control Panel: Access the control panel to manage fundraising and users.
 - Manage Fundraising Campaign: Create, update, delete, and view fundraising campaigns.
-- Manage Users: Oversee and manage user accounts.
+- View Users: View user's account detial.
 - View Fundraising Statements: View detailed statements for each fundraising campaign, including user investments, timestamps, and amounts.
-- View Statement Campaign: View statement campaign performance metrics to evaluate effectiveness
+
 
 Company:
 - Contact Admin: Contact the Admin to provide information and initiate a fundraising campaign.
@@ -109,15 +109,15 @@ Company:
 | **Postconditions**       | - The fundraising campaign list is updated according to the Admin's actions. |
 | **Alternate Flows**      | - **Deletion Confirmation:** If the Admin attempts to delete a campaign, the system may prompt for confirmation to avoid accidental deletions. |
 
-### Use Case 9: Manage Users (Admin)
+### Use Case 9: View Users (Admin)
 
 | **Section**            | **Description**                           |
 |-------------------------|-------------------------------------------------------------------|
 | **Primary Actor**        | Admin                                                             |
-| **Goal**                 | Oversee and manage user accounts.                                |
+| **Goal**                 | View user' accounts detail or information.                                |
 | **Preconditions**        | - The Admin must be logged into the control panel.               |
-| **Main Success Scenario**| 1. The Admin navigates to the user management section. <br> 2. The Admin views the list of registered users. <br> 3. The Admin can create, update, suspend, or delete user accounts as needed. <br> 4. The system processes the changes and updates the user database. |
-| **Postconditions**       | - User accounts are managed according to the Admin's actions.    |
+| **Main Success Scenario**| 1. The Admin navigates to the user section. <br> 2. The Admin views the list of registered users. <br> |
+| **Postconditions**       | - User accounts are traversed according to the Admin's actions.    |
 
 ### Use Case 10: View Fundraising Statements (Admin)
 
@@ -126,23 +126,12 @@ Company:
 | **Primary Actor**        | Admin                                                             |
 | **Goal**                 | View detailed statements for each fundraising campaign.          |
 | **Preconditions**        | - The Admin must be logged into the control panel.               |
-| **Main Success Scenario**| 1. The Admin selects a fundraising campaign to view. <br> 2. The system displays a detailed statement, including user investments, timestamps, and amounts. <br> 3. The Admin reviews the statement. |
+| **Main Success Scenario**| 1. The Admin reach statements section. <br> 2. The system displays a detailed statement, including user investments, timestamps, and amounts. <br> 3. The Admin reviews the statement. |
 | **Postcondition** | The Admin has access to detailed financial information for each fundraising campaign. |
 | **Alternat Flows** | No Investments Recorded: If no investments have been made in the campaign, the system indicates that the statement is empty. |
-### Use Case 11: View Statement Campaign (Admin)
-
-| Section | Description |
-|---------|-------------|
-| Primary Actor | Admin |
-| Goal | View and analyze the performance of a statement campaign |
-| Preconditions | - The Admin is logged into the system. |
-| Main Success Scenario | 1. The Admin navigates to the Campaign Management section.<br>2. The system displays a list of all campaigns, including statement campaigns.<br>3. The Admin selects the specific statement campaign they want to view.<br>4. The system retrieves and presents detailed information about the campaign<br> 5. The Admin reviews the campaign performance metrics.<br>6. The system provides options to generate reports or export data for further analysis. |
-| Postconditions | - The Admin has accessed and reviewed the statement campaign performance data.<br>- Any generated reports are saved in the system for future reference. |
-| Alternate Flows | - No Data Available: If the campaign is too recent and no data is available yet, the system informs the Marketing Manager and suggests checking back later.<br>- Filter and Search: The Marketing Manager can choose to filter the data by specific criteria or search campaigns |
 
 
-
-### Use Case 12: Contact Admin (Company)
+### Use Case 11: Contact Admin (Company)
 
 | **Section**            | **Description**                           |
 |-------------------------|-------------------------------------------------------------------|
